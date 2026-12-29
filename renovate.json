@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>homelab/renovate"],
+  "semanticCommits": "enabled",
+  "packageRules": [
+    {
+      "description": "The ESP-IDF image and ESP_IDF_VERSION in mise.toml move together, by hand, and need the board.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["espressif/idf"],
+      "enabled": false
+    }
+  ]
+}

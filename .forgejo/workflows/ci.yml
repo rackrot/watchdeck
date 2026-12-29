@@ -34,10 +34,20 @@ jobs:
         env:
           SKIP: cargo-clippy,gitleaks
       - run: gitleaks git --redact --no-banner
+      - run: .forgejo/scripts/check-mise-lock.sh
+        env:
+          # rustup checks its own downloads, so the lock holds no rust checksum. The agents' image serves neither
+          # clang-format (conda) nor yamllint (pypi).
+          MISE_LOCK_NO_CHECKSUM: core:rust
+          MISE_LOCK_NOT_SERVED: clang-format yamllint
 
   firmware:
     runs-on: ubuntu-latest
     container: espressif/idf:v6.1
+    env:
+      # The component manager's new-version check reads newer manifests (esp_hosted 3.1.0) and then fails the
+      # configure step on their Kconfig options, though dependencies.lock still pins 3.0.9.
+      IDF_COMPONENT_CHECK_NEW_VERSION: "0"
     steps:
       # The IDF image has git but no node, and forgejo-runner doesn't inject one,
       # so JavaScript actions like checkout can't run here. Fetch the ref by hand.
@@ -83,6 +93,9 @@ jobs:
 
   app:
     runs-on: ubuntu-latest
+    # The runner's own user can't sudo (no new privileges), so apt-get needs a root container. The node image
+    # has the node and git that the JavaScript actions need.
+    container: node:24-bookworm
     steps:
       - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

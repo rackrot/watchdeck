@@ -2,7 +2,8 @@
 rust = { version = "1.99.0", components = "rustfmt,clippy" }
 node = "24"
 pnpm = "12.6.0"
-python = "3.12"
+uv = "0.14.0"                                                # installs yamllint from the lock
+python = "3.12.16"
 mdbook = "0.5.4"
 biome = "2.5.15"
 taplo = "0.10.0"
@@ -16,8 +17,16 @@ yamllint = "1.38.0"
 gitleaks = "8.30.1"
 prek = "0.5.5"
 
+# mise.lock (made by `mise lock`) pins every tool to a checksum. The agents' toolchain image is built from it and CI fails
+# when it disagrees with this file (.forgejo/scripts/check-mise-lock.sh). Run `mise lock` after changing a tool above.
+[settings]
+lockfile = true
+lockfile_platforms = ["linux-x64"]
+
 [env]
 ESP_IDF_VERSION = "v6.1"
+# The new-version check fails a clean configure (see the firmware job in .forgejo/workflows/ci.yml).
+IDF_COMPONENT_CHECK_NEW_VERSION = "0"
 IDF_TOOLS_PATH = "{{env.HOME}}/.espressif"
 IDF_PATH = "{{env.HOME}}/.espressif/esp-idf-{{env.ESP_IDF_VERSION}}"
 
