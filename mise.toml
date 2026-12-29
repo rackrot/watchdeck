@@ -25,6 +25,8 @@ lockfile_platforms = ["linux-x64"]
 
 [env]
 ESP_IDF_VERSION = "v6.1"
+# The new-version check fails a clean configure (see the firmware job in .forgejo/workflows/ci.yml).
+IDF_COMPONENT_CHECK_NEW_VERSION = "0"
 IDF_TOOLS_PATH = "{{env.HOME}}/.espressif"
 IDF_PATH = "{{env.HOME}}/.espressif/esp-idf-{{env.ESP_IDF_VERSION}}"
 

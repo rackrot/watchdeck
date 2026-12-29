@@ -44,6 +44,10 @@ jobs:
   firmware:
     runs-on: ubuntu-latest
     container: espressif/idf:v6.1
+    env:
+      # The component manager's new-version check reads newer manifests (esp_hosted 3.1.0) and then fails the
+      # configure step on their Kconfig options, though dependencies.lock still pins 3.0.9.
+      IDF_COMPONENT_CHECK_NEW_VERSION: "0"
     steps:
       # The IDF image has git but no node, and forgejo-runner doesn't inject one,
       # so JavaScript actions like checkout can't run here. Fetch the ref by hand.
