@@ -2,6 +2,7 @@
 rust = { version = "1.99.0", components = "rustfmt,clippy" }
 node = "24"
 pnpm = "12.6.0"
+uv = "0.14.0" # installs yamllint from the lock
 python = "3.12.16"
 mdbook = "0.5.4"
 biome = "2.5.15"
