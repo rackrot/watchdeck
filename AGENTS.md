@@ -11,17 +11,19 @@ hardware, daemon and safety facts.
 `mise.toml` pins the tools. Run from the repository root.
 
 - Install: `pnpm --dir app install --frozen-lockfile`
-- Lint: `cargo fmt --manifest-path app/src-tauri/Cargo.toml --check`
+- Lint: `pnpm --dir app typecheck`
 - Test: `pnpm --dir app test`
 - Build: `pnpm --dir app build` (typecheck and web assets only, not the desktop binary)
 
-These need more than the factory's pods have, so CI is their check:
+Firmware and Rust are built and tested by CI only: the factory's pods have no ESP-IDF, Tauri system libraries or C
+compiler. Do not try to run these there:
 
-- All lint hooks: `mise run lint` (biome, clang-format, taplo, rumdl and other tools the pods don't serve)
-- Daemon tests and clippy: `cargo test --locked` and `cargo clippy --locked -- -D warnings` in `app/src-tauri/` (need the
-  Tauri system libraries)
-- Firmware build and host tests: `mise run fw:build`, `mise run fw:test` (need ESP-IDF)
+- Daemon tests and clippy: `cargo test --locked`, `cargo clippy --locked -- -D warnings` in `app/src-tauri/`
+- Firmware build and host tests: `mise run fw:build`, `mise run fw:test`
+- All lint hooks: `mise run lint` (needs tools the pods don't serve)
 - Docs site: `mise run site:build` (needs mdbook)
+
+After a Rust change, `cargo fmt --manifest-path app/src-tauri/Cargo.toml --check` still runs anywhere.
 
 ## Layout
 
@@ -57,6 +59,6 @@ These need more than the factory's pods have, so CI is their check:
 
 ## Verify
 
-Before opening a pull request run lint (`cargo fmt --manifest-path app/src-tauri/Cargo.toml --check`), then test
-(`pnpm --dir app test`), then `pnpm --dir app build`. Done means they pass, a behaviour change has a test, and CI's
-`lint`, `firmware`, `app` and `site` jobs are green.
+Before opening a pull request run lint (`pnpm --dir app typecheck`), then test (`pnpm --dir app test`), then
+`pnpm --dir app build`; after a Rust change also the `cargo fmt` check above. Done means they pass, a behaviour change
+has a test, and CI's `lint`, `firmware`, `app` and `site` jobs are green.
