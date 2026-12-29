@@ -89,6 +89,9 @@ jobs:
 
   app:
     runs-on: ubuntu-latest
+    # The runner's own user can't sudo (no new privileges), so apt-get needs a root container. The node image
+    # has the node and git that the JavaScript actions need.
+    container: node:24-bookworm
     steps:
       - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
