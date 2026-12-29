@@ -534,8 +534,10 @@ mod tests {
             (bytes, true)
         })
         .await;
+        // Made before the clock starts: saving its secret syncs to disk, which can take a second.
+        let fixture = fixture();
         let started = Instant::now();
-        let r = request(&fixture(), "GET", &server.url, &[], 5).await;
+        let r = request(&fixture, "GET", &server.url, &[], 5).await;
         assert!(started.elapsed() < Duration::from_secs(2), "{r:?}");
         assert_eq!(
             (r.ok, r.summary.as_str()),
@@ -547,8 +549,9 @@ mod tests {
     #[tokio::test]
     async fn a_silent_server_times_out() {
         let server = responder(|_| (Vec::new(), true)).await;
+        let fixture = fixture();
         let started = Instant::now();
-        let r = request(&fixture(), "GET", &server.url, &[], 1).await;
+        let r = request(&fixture, "GET", &server.url, &[], 1).await;
         let waited = started.elapsed();
         assert_eq!(
             (r.ok, r.code, r.summary.as_str()),
