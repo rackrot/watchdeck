@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # watchdeck
 
 A Stream Deck-style homelab controller: an Elecrow CrowPanel Advanced 10.1" ESP32-P4 display plus a desktop app that talks to it.

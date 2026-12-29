@@ -8,3 +8,6 @@ exclude = [
   "firmware/managed_components",
   "firmware/build",
 ]
+
+[per-file-ignores]
+"CLAUDE.md" = ["MD041"] # its first line imports AGENTS.md
